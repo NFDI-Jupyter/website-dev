@@ -32,13 +32,12 @@ export default function Footer() {
           <div>
             <h4 className="text-lg font-semibold mb-2">Jupyter4NFDI</h4>
             <ul className="space-y-3">
-              <a href="/" className="text-gray-300 hover:text-white">
-                About Us
-              </a>
-              <FooterLink
-                href="/docs"
-                label="Documentation"
-              />
+              <li>
+                <a href="/" className="text-gray-300 hover:text-white">
+                  About Us
+                </a>
+              </li>
+              <FooterLink href="/docs" label="Documentation" />
             </ul>
             <h4 className="text-lg font-semibold my-2">Base4NFDI</h4>
             <ul className="space-y-3">
