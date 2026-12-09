@@ -4,11 +4,12 @@ import ExploreHubButton from "@/components/ui/OpenHubButton";
 const steps = [
   {
     title: "Visit the website",
-    description: "Open the NFDI Juypterhub.",
+    description: "Open the NFDI JupyterHub.",
   },
   {
     title: "Log in",
-    description: "Using your consortia or an guest account.",
+    description:
+      "Click 'Sign In', then select your consortium or guest access.",
   },
   {
     title: "Select a system",

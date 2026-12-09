@@ -7,6 +7,7 @@ interface PublicationCardProps {
   relatedEvent?: Event;
   featured?: boolean;
   newest?: boolean;
+  headingLevel?: "h2" | "h3";
 }
 
 const formatDate = (date: string) =>
@@ -42,7 +43,10 @@ export function PublicationCard({
   relatedEvent,
   featured = false,
   newest = false,
+  headingLevel = "h3",
 }: PublicationCardProps) {
+  const Heading = headingLevel;
+
   return (
     <article className={cardClasses(featured)}>
       <div>
@@ -67,9 +71,9 @@ export function PublicationCard({
           </div>
         </div>
 
-        <h3 className="text-xl font-semibold leading-[1.15] text-[#102b3d]">
+        <Heading className="text-xl font-semibold leading-[1.15] text-[#102b3d]">
           {publication.title}
-        </h3>
+        </Heading>
 
         <CardMetadata>
           <span className="inline-flex items-center gap-1.5">
@@ -127,7 +131,15 @@ export function PublicationCard({
   );
 }
 
-export function EventCard({ event }: { event: Event }) {
+export function EventCard({
+  event,
+  headingLevel = "h3",
+}: {
+  event: Event;
+  headingLevel?: "h2" | "h3";
+}) {
+  const Heading = headingLevel;
+
   return (
     <article className={cardClasses(false)}>
       <div>
@@ -142,9 +154,9 @@ export function EventCard({ event }: { event: Event }) {
           </div>
         </div>
 
-        <h3 className="text-xl font-semibold leading-[1.15] text-[#102b3d]">
+        <Heading className="text-xl font-semibold leading-[1.15] text-[#102b3d]">
           {event.title}
-        </h3>
+        </Heading>
 
         <CardMetadata>
           <span className="inline-flex items-center gap-1.5">

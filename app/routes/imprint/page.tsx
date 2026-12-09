@@ -114,7 +114,7 @@ export default function ImprintPage() {
       <article className="mx-auto max-w-4xl">
         <a
           href="./"
-          className="mb-10 inline-flex items-center gap-2 text-sm font-semibold text-[#087ca6] hover:text-[#102b3d]"
+          className="mb-10 inline-flex items-center gap-2 text-sm font-semibold text-[#006b8f] hover:text-[#102b3d]"
         >
           <LuArrowLeft aria-hidden="true" size={16} />
           Back to home

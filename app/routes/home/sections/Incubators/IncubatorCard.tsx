@@ -37,12 +37,12 @@ const IncubatorCard = ({
           : "transition-[transform,opacity,box-shadow,border-color,visibility] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
         "motion-reduce:transition-none",
         isActive
-          ? "z-30 opacity-100 visible hover:border-[#1fa8de] hover:shadow-[0_22px_40px_-16px_rgba(18,40,63,0.28)]"
+          ? "z-30 visible hover:border-[#1fa8de] hover:shadow-[0_22px_40px_-16px_rgba(18,40,63,0.28)]"
           : distance === 1
-            ? "z-20 opacity-70 visible cursor-pointer hover:opacity-90 **:pointer-events-none"
+            ? "z-20 visible cursor-pointer **:pointer-events-none"
             : distance === 2
-              ? "z-10 opacity-40 visible cursor-pointer hover:opacity-70 **:pointer-events-none"
-              : "z-0 opacity-0 invisible pointer-events-none",
+              ? "z-10 visible cursor-pointer **:pointer-events-none"
+              : "z-0 invisible pointer-events-none",
       ].join(" ")}
     >
       <div className="aspect-4/3 overflow-hidden bg-white">
@@ -74,18 +74,20 @@ const IncubatorCard = ({
         <p className="m-0 flex-1 text-base leading-6 text-[#475569] max-[640px]:line-clamp-3">
           {incubator.description}
         </p>
-        <a
-          href={incubator.href}
-          tabIndex={isActive ? 0 : -1}
-          aria-label={`Learn more about ${incubator.name}`}
-          className="mt-1.5 inline-flex items-center gap-1.25 text-[13px] font-semibold text-[#075a7b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#075a7b]"
-        >
-          Learn more{" "}
-          <LuSquareArrowUpRight
-            aria-hidden="true"
-            className="w-3.5 h-3.5 transition-transform duration-200 ease-in-out motion-reduce:transition-none hover:translate-x-0.5 hover:-translate-y-0.5"
-          />
-        </a>
+        {incubator.href && (
+          <a
+            href={incubator.href}
+            tabIndex={isActive ? 0 : -1}
+            aria-label={`Learn more about ${incubator.name}`}
+            className="mt-1.5 inline-flex items-center gap-1.25 text-[13px] font-semibold text-[#075a7b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#075a7b]"
+          >
+            Learn more{" "}
+            <LuSquareArrowUpRight
+              aria-hidden="true"
+              className="w-3.5 h-3.5 transition-transform duration-200 ease-in-out motion-reduce:transition-none hover:translate-x-0.5 hover:-translate-y-0.5"
+            />
+          </a>
+        )}
       </div>
     </div>
   );

@@ -15,7 +15,11 @@ export function FooterLink({
         to={href}
         className="text-gray-300 hover:text-white transition-colors cursor-pointer flex items-center gap-2"
       >
-        {icon && <span className="shrink-0">{icon}</span>}
+        {icon && (
+          <span aria-hidden="true" className="shrink-0">
+            {icon}
+          </span>
+        )}
         {label}
       </Link>
     </li>
