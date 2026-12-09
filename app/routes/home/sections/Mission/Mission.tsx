@@ -33,8 +33,8 @@ export default function Mission() {
 
             {/* Body paragraphs */}
             <div className="mb-10 space-y-4">
-              {data.paragraphs.map((p: string, i: number) => (
-                <p key={i} className="text-base leading-[1.75] text-[#475569]">
+              {data.paragraphs.map((p: string) => (
+                <p key={p} className="text-base leading-[1.75] text-[#475569]">
                   {p}
                 </p>
               ))}

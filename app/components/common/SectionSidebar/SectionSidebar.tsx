@@ -1,5 +1,11 @@
-import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
-import { flushSync } from "react-dom";
+import {
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import {
   AnimatePresence,
   motion,
@@ -7,7 +13,7 @@ import {
   type Variants,
 } from "motion/react";
 import { LuChevronRight } from "react-icons/lu";
-import { useSectionScroll } from "@/hooks/SectionScroll";
+import { scrollToSection } from "@/hooks/SectionScroll";
 import {
   EASE_OUT,
   EASE_STANDARD,
@@ -46,7 +52,6 @@ const itemVariants: Variants = {
 
 export default function SectionSidebar() {
   const activeId = useActiveSection();
-  const { scrollToSection } = useSectionScroll();
 
   /** Opened explicitly (handle, keyboard focus). */
   const [isOpen, setIsOpen] = useState(false);
@@ -57,21 +62,33 @@ export default function SectionSidebar() {
   const navRef = useRef<HTMLElement>(null);
   const handleRef = useRef<HTMLButtonElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
-  const hoverTimer = useRef<number | undefined>(undefined);
-  const selectTimer = useRef<number | undefined>(undefined);
+  const hoverTimerRef = useRef<number | undefined>(undefined);
+  const selectTimerRef = useRef<number | undefined>(undefined);
+  const focusListOnOpenRef = useRef(false);
   const listId = useId();
+
+  useLayoutEffect(() => {
+    if (!isOpen || !focusListOnOpenRef.current) return;
+
+    focusListOnOpenRef.current = false;
+    const list = listRef.current;
+    const target =
+      list?.querySelector<HTMLElement>('[aria-current="location"]') ??
+      list?.querySelector<HTMLElement>("a");
+    target?.focus({ preventScroll: true });
+  }, [isOpen]);
 
   useEffect(
     () => () => {
-      window.clearTimeout(hoverTimer.current);
-      window.clearTimeout(selectTimer.current);
+      window.clearTimeout(hoverTimerRef.current);
+      window.clearTimeout(selectTimerRef.current);
     },
     [],
   );
 
   const close = () => {
-    window.clearTimeout(selectTimer.current);
-    selectTimer.current = undefined;
+    window.clearTimeout(selectTimerRef.current);
+    selectTimerRef.current = undefined;
     setIsOpen(false);
   };
 
@@ -79,28 +96,23 @@ export default function SectionSidebar() {
   const closeAndRestoreFocus = () => {
     const hadFocus = navRef.current?.contains(document.activeElement);
     close();
-    window.clearTimeout(hoverTimer.current);
+    window.clearTimeout(hoverTimerRef.current);
     setIsHovered(false);
     if (hadFocus) handleRef.current?.focus();
   };
 
-  // The handle hides while open, so focus moves into the list. flushSync makes
-  // the list non-inert before we focus it.
+  // The handle hides while open, so focus moves into the list after it becomes interactive.
   const openFromHandle = () => {
-    flushSync(() => setIsOpen(true));
-    const list = listRef.current;
-    const target =
-      list?.querySelector<HTMLElement>('[aria-current="location"]') ??
-      list?.querySelector<HTMLElement>("a");
-    target?.focus({ preventScroll: true });
+    focusListOnOpenRef.current = true;
+    setIsOpen(true);
   };
 
   const handleSelect = (id: SectionId) => {
     scrollToSection(id);
-    window.clearTimeout(selectTimer.current);
+    window.clearTimeout(selectTimerRef.current);
     // Only an explicit open is closed; a hovering mouse keeps it expanded.
     // Set before moving focus so onBlur leaves the close to this timer.
-    selectTimer.current = window.setTimeout(close, SELECT_CLOSE_DELAY_MS);
+    selectTimerRef.current = window.setTimeout(close, SELECT_CLOSE_DELAY_MS);
     if (navRef.current?.contains(document.activeElement)) {
       document.getElementById(id)?.focus({ preventScroll: true });
     }
@@ -133,13 +145,13 @@ export default function SectionSidebar() {
         className="pointer-events-none fixed bottom-[calc(env(safe-area-inset-bottom)+1rem)] left-0 z-40 lg:pointer-events-auto lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2"
         onPointerEnter={(event) => {
           if (event.pointerType !== "mouse") return;
-          window.clearTimeout(hoverTimer.current);
+          window.clearTimeout(hoverTimerRef.current);
           setIsHovered(true);
         }}
         onPointerLeave={(event) => {
           if (event.pointerType !== "mouse") return;
-          window.clearTimeout(hoverTimer.current);
-          hoverTimer.current = window.setTimeout(
+          window.clearTimeout(hoverTimerRef.current);
+          hoverTimerRef.current = window.setTimeout(
             () => setIsHovered(false),
             HOVER_CLOSE_DELAY_MS,
           );
@@ -161,7 +173,7 @@ export default function SectionSidebar() {
         // A pending selection close is left to its timer.
         onBlur={(event) => {
           if (
-            selectTimer.current === undefined &&
+            selectTimerRef.current === undefined &&
             !event.currentTarget.contains(event.relatedTarget as Node | null)
           ) {
             close();

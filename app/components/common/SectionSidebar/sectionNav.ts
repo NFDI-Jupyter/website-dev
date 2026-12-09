@@ -46,7 +46,7 @@ export function useActiveSection(): SectionId {
       if (!frame) frame = window.requestAnimationFrame(update);
     };
 
-    update();
+    schedule();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
 

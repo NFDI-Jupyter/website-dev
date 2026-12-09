@@ -155,7 +155,7 @@ const IncubatorCyclesSection: React.FC = () => {
 
                   return (
                     <button
-                      key={`${incubator.name}-${k}`}
+                      key={incubator.name}
                       type="button"
                       aria-label={`Show ${incubator.name}`}
                       aria-current={isActive}
@@ -196,14 +196,14 @@ const IncubatorCyclesSection: React.FC = () => {
               aria-label="Incubators"
               aria-live="polite"
             >
-              {SLIDES.map(({ incubator }, i) => {
+              {SLIDES.map(({ incubator, cycleIndex }, i) => {
                 const offset = getOffset(i, slideIndex);
                 const moved = getOffset(slideIndex, nav.previous);
                 const wrapped = offset !== getOffset(i, nav.previous) - moved;
 
                 return (
                   <IncubatorCard
-                    key={`${incubator.name}-${i}`}
+                    key={`${CYCLES[cycleIndex].range}-${incubator.name}`}
                     incubator={incubator}
                     offset={offset}
                     wrapped={wrapped}

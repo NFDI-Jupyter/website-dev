@@ -17,7 +17,7 @@ export const data: EventsData = {
   title: "Events",
   subtitle: "Events and community activities from the Jupyter4NFDI project.",
   events: [
-     {
+    {
       title:
         "Introduction to Jupyter4NFDI for NFDI4DataScience (4DS Lecture Series)",
       type: "Workshop Presentation",

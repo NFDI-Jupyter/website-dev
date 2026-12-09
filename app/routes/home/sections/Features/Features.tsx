@@ -21,7 +21,7 @@ export default function Features() {
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-5">
           {data.features.map((feature: Feature, index: number) => (
             <motion.div
-              key={index}
+              key={feature.title}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{
