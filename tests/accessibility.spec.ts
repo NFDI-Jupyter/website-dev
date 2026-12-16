@@ -5,6 +5,7 @@ const pages = [
   { name: "home", path: "/" },
   { name: "publications and events", path: "/publications-events" },
   { name: "imprint", path: "/imprint" },
+  { name: "accessibility", path: "/accessibility" },
 ];
 
 for (const pageUnderTest of pages) {

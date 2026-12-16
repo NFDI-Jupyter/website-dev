@@ -67,7 +67,7 @@ export default function Footer() {
                 href="https://hub.nfdi-jupyter.de/hub/aup"
                 label="Acceptable Use Policy"
               />
-              <FooterLink href="#" label="Accessibility Statement" />
+              <FooterLink href="/accessibility" label="Accessibility Statement" />
             </ul>
             <h3 className="text-lg font-semibold my-2">Funding</h3>
             <img

@@ -5,6 +5,14 @@ export default [];
 
 export const hashRoutes: RouteObject[] = [
   {
+    path: "accessibility",
+    lazy: async () => {
+      const { default: Component } =
+        await import("./routes/accessibility/page");
+      return { Component };
+    },
+  },
+  {
     path: "imprint",
     lazy: async () => {
       const { default: Component } = await import("./routes/imprint/page");
