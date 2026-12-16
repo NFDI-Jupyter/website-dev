@@ -42,6 +42,13 @@ export const hashRoutes: RouteObject[] = [
           return { Component };
         },
       },
+      {
+        path: "learn",
+        lazy: async () => {
+          const { default: Component } = await import("./routes/learn/page");
+          return { Component };
+        },
+      },
     ],
   },
 ];

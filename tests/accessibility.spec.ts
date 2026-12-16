@@ -6,6 +6,7 @@ const pages = [
   { name: "publications and events", path: "/publications-events" },
   { name: "imprint", path: "/imprint" },
   { name: "accessibility", path: "/accessibility" },
+  { name: "learn", path: "/learn" },
 ];
 
 for (const pageUnderTest of pages) {

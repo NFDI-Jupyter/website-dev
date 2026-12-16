@@ -17,8 +17,8 @@ import { scrollToSection } from "@/hooks/SectionScroll";
 import {
   EASE_OUT,
   EASE_STANDARD,
-  SECTIONS,
   type SectionId,
+  type SectionNavigationItem,
   useActiveSection,
 } from "./sectionNav";
 
@@ -26,6 +26,10 @@ import {
 const HOVER_CLOSE_DELAY_MS = 400;
 /** Short pause after a selection so it registers before the menu hides. */
 const SELECT_CLOSE_DELAY_MS = 250;
+
+interface SectionSidebarProps {
+  sections: readonly SectionNavigationItem[];
+}
 
 const listVariants: Variants = {
   hidden: { x: "-100%", opacity: 0 },
@@ -50,8 +54,8 @@ const itemVariants: Variants = {
   },
 };
 
-export default function SectionSidebar() {
-  const activeId = useActiveSection();
+export default function SectionSidebar({ sections }: SectionSidebarProps) {
+  const activeId = useActiveSection(sections);
 
   /** Opened explicitly (handle, keyboard focus). */
   const [isOpen, setIsOpen] = useState(false);
@@ -183,7 +187,7 @@ export default function SectionSidebar() {
         <div
           data-expanded={isExpanded || undefined}
           // Expanded height = n items + (n - 1) gaps; item h-11 / lg:h-12, gap-1.5.
-          style={{ "--items": SECTIONS.length } as CSSProperties}
+          style={{ "--items": sections.length } as CSSProperties}
           className={[
             "relative w-[16.5rem] max-w-[85vw] lg:w-72 lg:max-w-none",
             "h-11 lg:h-12",
@@ -227,7 +231,7 @@ export default function SectionSidebar() {
             className="pointer-events-none absolute left-0 top-0 flex h-full flex-col items-start gap-1.5 data-expanded:pointer-events-auto"
             data-expanded={isExpanded || undefined}
           >
-            {SECTIONS.map(({ id, label }) => {
+            {sections.map(({ id, label }) => {
               const isActive = id === activeId;
 
               return (

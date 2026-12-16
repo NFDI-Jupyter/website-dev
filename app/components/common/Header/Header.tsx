@@ -9,6 +9,7 @@ interface HeaderProps {
 
 const navLinks = [
   { label: "Home", href: "/" },
+  { label: "Learn", href: "/#/learn" },
   { label: "Documentation", href: "/docs" },
 ];
 
@@ -75,7 +76,7 @@ export default function Header({ heroRef }: HeaderProps) {
             <NavItem key={link.label} label={link.label} href={link.href} />
           ))}
           <AnimatePresence initial={false} mode="popLayout">
-            {solid && (
+            {(!heroRef || solid) && (
               <motion.li
                 key="explore-hub"
                 layout

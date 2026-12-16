@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { LuArrowLeft } from "react-icons/lu";
 
 const sections = [
@@ -109,6 +110,9 @@ const sections = [
 ];
 
 export default function ImprintPage() {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
   return (
     <main className="min-h-screen bg-[#edf5f7] px-6 py-12 text-[#102b3d] lg:px-8">
       <article className="mx-auto max-w-4xl">

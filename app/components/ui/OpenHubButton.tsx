@@ -46,6 +46,7 @@ const ExploreHubButton = ({
       rel="noopener noreferrer"
       aria-label={`${label} (opens in a new tab)`}
       initial="rest"
+      animate="rest"
       whileHover="hover"
       whileFocus="hover"
       whileTap="tap"
